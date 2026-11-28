@@ -1,0 +1,163 @@
+# ==============================================================================
+# 敏感信息与本地私有配置 (Secrets & Local Private Configs)
+# ==============================================================================
+.env
+.env.*
+!.env.example
+
+local/*
+!local/README.md
+!local/.gitkeep
+
+secrets/
+private/
+
+# 含真实订阅链接、节点、Token 或密码的本地配置
+*.local
+*.local.*
+*.secret
+*.secret.*
+*.private
+*.private.*
+
+# 证书、私钥与密钥库（含 Egern MITM CA 证书、SSH 私钥等）
+*.key
+*.pem
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.kdbx
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.ppk
+known_hosts*
+
+# ==============================================================================
+# 代理软件配置与运行时数据 (FlClash / Mihomo & Egern)
+# ==============================================================================
+# 订阅、节点缓存与备份包（FlClash 完整备份包可能包含明文订阅与节点）
+subscriptions/
+subs/
+proxy-providers/
+sub-store.json
+sub-store.json.*
+proxy/**/backups/
+proxy/**/*.zip
+
+# Mihomo / FlClash 运行时缓存与状态数据库
+cache/
+caches/
+cache.db
+cache.db-*
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# GeoIP / GeoSite / ASN 二进制数据与 Mihomo 二进制规则集
+*.mmdb
+*.metadb
+geoip*.dat
+geosite*.dat
+dlc.dat
+*.mrs
+
+# 外部 Web 面板静态构建目录 (Mihomo external-ui)
+ui/
+yacd/
+metacubexd/
+zashboard/
+
+# ==============================================================================
+# App 配置缓存、凭证与历史记录 (App Configs)
+# ==============================================================================
+*_history
+.zsh_history
+.bash_history
+.lesshst
+.zcompdump*
+.zsh_sessions/
+.netrc
+credentials.json
+auth.json
+Cache/
+CachedData/
+Code Cache/
+GPUCache/
+Crashpad/
+*.sqlite
+*.sqlite3
+*.sqlite-*
+
+# ==============================================================================
+# Docker Compose 本地覆写与持久化数据卷 (Docker Compose)
+# ==============================================================================
+compose.override.yaml
+compose.override.yml
+docker-compose.override.yaml
+docker-compose.override.yml
+
+docker/**/data/
+docker/**/volumes/
+docker/**/storage/
+docker/**/runtime/
+docker/**/backups/
+docker/**/certs/
+docker/**/db/
+docker/**/pgdata/
+docker/**/mysql/
+docker/**/redis/
+acme.json
+
+# ==============================================================================
+# 模板渲染与构建产物 (Generated Output)
+# ==============================================================================
+dist/
+build/
+output/
+generated/
+
+# ==============================================================================
+# 日志、备份与临时文件 (Logs, Backups & Temp Files)
+# ==============================================================================
+logs/
+*.log
+*.bak
+*.backup
+*.orig
+*.tmp
+*.temp
+*.pid
+
+# ==============================================================================
+# 脚本依赖 (Script Dependencies)
+# ==============================================================================
+node_modules/
+.venv/
+__pycache__/
+
+# ==============================================================================
+# 操作系统与当前仓库 IDE 元数据 (OS & Workspace IDE Files)
+# ==============================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# 仓库根目录编辑器工作区元数据（不影响 apps/ 下存放的编辑器配置）
+/.vscode/
+/.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
