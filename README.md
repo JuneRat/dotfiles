@@ -10,10 +10,10 @@
 ├── .env.example                   # 仓库级环境变量示例（实际值写入 .env，已被忽略）
 ├── proxy/                         # 代理软件配置
 │   ├── flclash/                   # FlClash (Mihomo 核心)
-│   │   ├── profiles/              # 脱敏配置模板（*.example.yaml）
+│   │   ├── profiles/              # 脱敏配置模板（如 default.yaml，不含真实订阅链接）
 │   │   └── overrides/             # 覆写配置（.yaml）与覆写脚本（.js）
 │   ├── egern/                     # Egern (iOS / macOS)
-│   │   ├── profiles/              # 脱敏主配置模板（*.example.yaml）
+│   │   ├── profiles/              # 脱敏主配置模板（如 default.yaml，配合 Sub-Store 注入订阅）
 │   │   ├── modules/               # Egern 模块（*.yaml，重写 / 去广告 / MITM / DNS 等）
 │   │   └── scripts/               # Egern 脚本（*.js）
 │   ├── rules/                     # 跨客户端复用的自定义分流规则集（.list / .yaml）
@@ -40,6 +40,6 @@
 
 1. **禁止提交敏感信息**：订阅链接（含 token）、节点密码/UUID、Egern MITM CA 证书私钥（`.p12`/`.pem`）、FlClash 完整备份包（`.zip`）、SSH 私钥、API Token 与数据库密码一律不入库。
 2. **模板与本地配置分离**：
-   - 可提交的脱敏模板使用 `*.example.*` 命名（如 `config.example.yaml`、`.env.example`）。
+   - 可提交的脱敏模板使用占位符（如 `proxy/egern/profiles/default.yaml` 使用 `__SUB_STORE_URL__`）或 `*.example.*` 命名（如 `.env.example`）。
    - 本机实际使用的含密配置放入 `local/`，或命名为 `*.local.*`（如 `flclash.local.yaml`、`egern.local.yaml`、`compose.override.yaml`），均已自动忽略。
 3. **运行产物与数据卷不入库**：Mihomo GeoIP/GeoSite 数据库、`.mrs` 二进制规则集、`cache.db`、`proxy-providers/`、应用历史/缓存以及 `docker/**/data/`、`docker/**/volumes/` 均已默认忽略。
