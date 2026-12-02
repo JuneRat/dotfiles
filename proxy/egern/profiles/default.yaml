@@ -1,6 +1,6 @@
 # ==============================================================================
 # Egern 主配置模板（配合 Sub-Store 托管使用）
-# 订阅链接通过 `proxy/scripts/substore-inject.js` 注入（建议 ?target=Egern）
+# 订阅链接通过 `proxy/scripts/substore-inject.js` 注入（建议 #target=Egern）
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -136,9 +136,9 @@ policy_groups:
   - select:
       name: 所有节点
       urls:
-        - __SUB_STORE_URL__
+        - '__SUB_STORE_URL__'
       filter: '(?i)^(?!.*(剩余|流量|到期|过期|重置|官网|失联|防失联|群组|频道|通知|套餐|续费|Expire|Traffic|Reset|Remain)).*$'
-      update_interval: 86400
+      update_interval: 43200
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/airport.png
       hidden: false
 
@@ -148,9 +148,11 @@ policy_groups:
       policies:
         - 自动选择
         - 故障转移
+        - AI 专线
         - 香港节点
         - 日本节点
         - 新加坡节点
+        - 台湾节点
         - 美国节点
         - 欧洲节点
         - 其他节点
@@ -163,9 +165,11 @@ policy_groups:
   - select:
       name: AI 服务
       policies:
+        - AI 专线
         - 美国节点
         - 日本节点
         - 新加坡节点
+        - 台湾节点
         - 欧洲节点
         - 家宽节点
         - 高倍率节点
@@ -177,9 +181,10 @@ policy_groups:
       name: 国际媒体
       policies:
         - 新加坡节点
-        - 美国节点
         - 日本节点
+        - 台湾节点
         - 香港节点
+        - 美国节点
         - 家宽节点
         - 高倍率节点
         - 节点选择
@@ -191,9 +196,11 @@ policy_groups:
       policies:
         - 节点选择
         - 自动选择
+        - AI 专线
         - 香港节点
         - 日本节点
         - 新加坡节点
+        - 台湾节点
         - 美国节点
         - 家宽节点
         - 高倍率节点
@@ -205,9 +212,11 @@ policy_groups:
       policies:
         - 节点选择
         - 自动选择
+        - AI 专线
         - 香港节点
         - 日本节点
         - 新加坡节点
+        - 台湾节点
         - 美国节点
         - 欧洲节点
         - 家宽节点
@@ -224,6 +233,7 @@ policy_groups:
         - 香港节点
         - 日本节点
         - 新加坡节点
+        - 台湾节点
         - 美国节点
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Microsoft.png
 
@@ -258,12 +268,13 @@ policy_groups:
         - 全球直连
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Final.png
 
-  # 智能选优与故障转移
+  # 智能选优与故障转移（自动选择排除 ✨ 顶级专线与高倍率节点，防止日常流量烧高倍）
   - smart:
       name: 自动选择
       policies:
         - 所有节点
       flatten: true
+      filter: '(?i)^(?!.*(✨|高倍|高倍率|(?:^|[^0-9.])(?:1\.[1-9]\d*|[2-9](?:\.\d+)?|[1-9]\d+(?:\.\d+)?)\s*[x×倍](?:[^A-Za-z0-9]|$)|(?:^|[^A-Za-z0-9])[x×]\s*(?:1\.[1-9]\d*|[2-9](?:\.\d+)?|[1-9]\d+(?:\.\d+)?)(?:[^0-9.]|$))).*$'
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Auto.png
 
   - fallback:
@@ -272,10 +283,23 @@ policy_groups:
         - 香港节点
         - 新加坡节点
         - 日本节点
+        - 台湾节点
         - 美国节点
       interval: 1200
       timeout: 5
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Available.png
+
+  # 顶级美国专线分组（独立匹配含 ✨ 标记的订阅节点，供 AI 服务优先使用）
+  - auto_test:
+      name: AI 专线
+      policies:
+        - 所有节点
+      flatten: true
+      filter: '✨'
+      interval: 1800
+      tolerance: 100
+      timeout: 5
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
 
   # 地区自动分组
   - auto_test:
@@ -312,11 +336,22 @@ policy_groups:
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
 
   - auto_test:
+      name: 台湾节点
+      policies:
+        - 所有节点
+      flatten: true
+      filter: '(?i)台湾|台灣|台北|新北|彰化|高雄|🇹🇼|(?<![A-Za-z])(TW|TWN|Taiwan|Taipei|Hinet)(?![A-Za-z])'
+      interval: 1800
+      tolerance: 100
+      timeout: 5
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png
+
+  - auto_test:
       name: 美国节点
       policies:
         - 所有节点
       flatten: true
-      filter: '(?i)美国|美國|沪美|广美|深美|🇺🇸|(?<![A-Za-z])(US|USA|United\s?States|America|Los\s?Angeles|San\s?Jose|Seattle|Silicon|Dallas|New\s?York)(?![A-Za-z])'
+      filter: '(?i)^(?!.*✨).*(美国|美國|沪美|广美|深美|🇺🇸|(?<![A-Za-z])(US|USA|United\s?States|America|Los\s?Angeles|San\s?Jose|Seattle|Silicon|Dallas|New\s?York)(?![A-Za-z]))'
       interval: 1800
       tolerance: 100
       timeout: 5
@@ -338,7 +373,7 @@ policy_groups:
       policies:
         - 所有节点
       flatten: true
-      filter: '(?i)^(?!.*(香港|深港|沪港|广港|粤港|🇭🇰|(?<![A-Za-z])(HK|HKG|Hong\s?Kong)(?![A-Za-z])|日本|沪日|京日|广日|深日|🇯🇵|(?<![A-Za-z])(JP|JPN|Japan|Tokyo|Osaka)(?![A-Za-z])|新加坡|狮城|獅城|广新|深新|🇸🇬|(?<![A-Za-z])(SG|SGP|Singapore)(?![A-Za-z])|美国|美國|沪美|广美|深美|🇺🇸|(?<![A-Za-z])(US|USA|United\s?States|America|Los\s?Angeles|San\s?Jose|Seattle|Silicon|Dallas|New\s?York)(?![A-Za-z])|英国|英國|德国|德國|法国|法國|荷兰|荷蘭|瑞士|爱尔兰|愛爾蘭|欧洲|歐洲|🇬🇧|🇩🇪|🇫🇷|🇳🇱|🇨🇭|🇮🇪|(?<![A-Za-z])(UK|DE|FR|NL|CH|IE|EU|United\s?Kingdom|Britain|London|Germany|Frankfurt|France|Paris|Netherlands|Amsterdam|Switzerland|Ireland)(?![A-Za-z]))).*$'
+      filter: '(?i)^(?!.*(✨|香港|深港|沪港|广港|粤港|🇭🇰|(?<![A-Za-z])(HK|HKG|Hong\s?Kong)(?![A-Za-z])|日本|沪日|京日|广日|深日|🇯🇵|(?<![A-Za-z])(JP|JPN|Japan|Tokyo|Osaka)(?![A-Za-z])|新加坡|狮城|獅城|广新|深新|🇸🇬|(?<![A-Za-z])(SG|SGP|Singapore)(?![A-Za-z])|台湾|台灣|台北|新北|彰化|高雄|🇹🇼|(?<![A-Za-z])(TW|TWN|Taiwan|Taipei|Hinet)(?![A-Za-z])|美国|美國|沪美|广美|深美|🇺🇸|(?<![A-Za-z])(US|USA|United\s?States|America|Los\s?Angeles|San\s?Jose|Seattle|Silicon|Dallas|New\s?York)(?![A-Za-z])|英国|英國|德国|德國|法国|法國|荷兰|荷蘭|瑞士|爱尔兰|愛爾蘭|欧洲|歐洲|🇬🇧|🇩🇪|🇫🇷|🇳🇱|🇨🇭|🇮🇪|(?<![A-Za-z])(UK|DE|FR|NL|CH|IE|EU|United\s?Kingdom|Britain|London|Germany|Frankfurt|France|Paris|Netherlands|Amsterdam|Switzerland|Ireland)(?![A-Za-z]))).*$'
       icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/UN.png
 
   # 特性节点分组（手动选择，无后台测速开销）
