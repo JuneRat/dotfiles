@@ -32,7 +32,6 @@ ipv6: false
 unified-delay: true
 tcp-concurrent: true
 find-process-mode: strict
-global-client-fingerprint: chrome
 keep-alive-idle: 600
 keep-alive-interval: 15
 # 使用轻量 .mrs 规则集，无需下载 geoip.dat / geosite.dat
